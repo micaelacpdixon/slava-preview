@@ -1919,6 +1919,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 /* ---------- 1. feed ---------- */
 const feed=$('#jxFeed'),ad=$('#jxAd');
 H.classList.add('jx-lock','jx-hold');
+/* ?at=page opens straight on the landing page (for a second UserTesting task) */
+if(/[?&]at=page/.test(location.search)){feed.hidden=true;H.classList.remove('jx-hold','jx-lock');requestAnimationFrame(()=>{scrollTo(0,0);dispatchEvent(new Event('resize'))})}
 
 /* ---------- 2. click ---------- */
 const load=$('#jxLoad');let clicked=false;
