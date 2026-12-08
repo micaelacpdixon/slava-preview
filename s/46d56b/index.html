@@ -1214,6 +1214,9 @@ html.jx-hold header.top,html.jx-hold main,html.jx-hold footer{display:none!impor
 .jx-day{text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:8px auto 18px}
 .jx-m{display:flex;flex-direction:column;margin-bottom:18px;animation:jxIn 350ms var(--ease) both}
 @keyframes jxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.jx-nudge{animation:jxNudge 1.4s var(--ease) 2}
+@keyframes jxNudge{0%,100%{box-shadow:0 0 0 0 rgba(255,71,255,0)}40%{box-shadow:0 0 0 4px rgba(255,71,255,.55)}}
+@media (prefers-reduced-motion:reduce){.jx-nudge{animation:none;outline:2px solid #ff47ff;outline-offset:2px}}
 .jx-m.u{align-items:flex-end}
 .jx-m.u .jx-b{max-width:min(78%,520px);padding:14px 16px;border-radius:24px;background:#454545;color:#fff;font-size:15px;line-height:1.45}
 .jx-who{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:14px;font-weight:600}
@@ -1782,7 +1785,9 @@ function choose(box){return new Promise(res=>$$('[data-a]',box).forEach(b=>b.onc
 inp.addEventListener('input',()=>{send.disabled=!inp.value.trim();inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,140)+'px'});
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#jxComp').requestSubmit()}});
 $('#jxComp').addEventListener('submit',async e=>{e.preventDefault();const t=inp.value.trim();if(!t)return;inp.value='';inp.style.height='auto';send.disabled=true;
- addU(t);await say('<p>I can’t answer typed questions in this prototype. Please say your question out loud so the team hears it.</p>',700)});
+ addU(t);await say('<p>This preview follows a set script, so I can’t reply to typed messages yet. Say your question out loud for the team, then pick an option above to keep going.</p>',700);
+ const nx=[...msgs.querySelectorAll('button:not([disabled])')].filter(x=>!x.closest('.jx-m.u')).pop();
+ if(nx){const box=nx.closest('.jx-cs,.jx-pact,.jx-conn,.jx-plan,.jx-b')||nx;box.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});$$('button:not([disabled])',box).forEach(x=>{x.classList.toggle('jx-nudge',false);void x.offsetWidth;x.classList.add('jx-nudge')})}});
 let started=false;
 async function openChat(){if(started){chat.hidden=false;H.classList.add('jx-lock');return}started=true;
  chat.hidden=false;H.classList.add('jx-lock');
